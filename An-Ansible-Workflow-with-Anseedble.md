@@ -2,7 +2,7 @@
 Here's how I get things done with Ansible. As in all things, YMMV.
 
 ## Project Workflow
-When starting a new project, I start by cloning my [anseedble project](https://github.com/dheles/anseedble). This gives me a good starting point <sup id="a1">[1](#f1)</sup> to create a VM in Vagrant with the basic prereqs needed to install and configure things with Ansible. 
+When starting a new project, I start by cloning my [anseedble project](https://github.com/dheles/anseedble). This gives me a good starting point <sup name="a1">[1](#f1)</sup> to create a VM in Vagrant with the basic prereqs needed to install and configure things with Ansible. 
 
     cd ~/Source
     git clone https://github.com/dheles/anseedble my-project
@@ -80,7 +80,7 @@ Otherwise, install your role manually:
     ansible-galaxy install -r requirements.yml
 
 ## Notes
-<strong id="f1">1</strong> An Ansible seed, if you will. Geddit? An-<em>seed</em>-ble? Ok, you can go now: [↩](#a1)
+<strong name="f1">1</strong> An Ansible seed, if you will. Geddit? An-<em>seed</em>-ble? Ok, you can go now: [↩](#a1)
 
 <strong id="f2">2</strong> Not an actual word, BTW. I just made that up. [↩](#a2)
 
