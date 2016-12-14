@@ -7,7 +7,7 @@ When starting a new project, I start by cloning my [anseedble project](https://g
     cd ~/Source
     git clone https://github.com/dheles/anseedble my-project
 
-Since I’m not actually planning to add to anseedble, I need to break off its git-lationship <sup id="a2">[2](#f2)</sup> and start a new one:
+Since I’m not actually planning to add to anseedble, I need to break off its git-lationship <sup name="a2">[2](#f2)</sup> and start a new one:
 
     cd my-project
     rm -rf .git
@@ -17,13 +17,13 @@ Then I do at least the minimum configuration to give the project its own identit
 
 Edit README.md (...obvi)
 
-Set some vars <sup id="a3">[3](#f3)</sup>:
+Set some vars <sup name="a3">[3](#f3)</sup>:
 
     # inventory/group_vars/all/vars.yml
     project:        "my-project"
     version:        "0.1.0"
 
-and <sup id="a4">[4](#f4)</sup>:
+and <sup name="a4">[4](#f4)</sup>:
 
     # inventory/group_vars/dev/vault.yml
     vault_login_user_passphrase
@@ -51,7 +51,7 @@ So, to create a new role:
 
 Wait. git init? What?
 
-I .gitignore the roles folder in anseedble (and any derivative projects).<sup id="a5">[5](#f5)</sup> So, after init-ing it, I can manage the role as its own project. So, I set it up and then create and link up a GitHub repo for it (much as described above). Following [Jeff Geerling's](https://github.com/geerlingguy) <sup id="a6">[6](#f6)</sup> lead, I name my ansible role projects in GitHub like, "ansible-role-my-role," so as to keep them easily identifiable. Within the projects where I use the role, I drop the prefix, so it'll just be "my-role."
+I .gitignore the roles folder in anseedble (and any derivative projects).<sup name="a5">[5](#f5)</sup> So, after init-ing it, I can manage the role as its own project. So, I set it up and then create and link up a GitHub repo for it (much as described above). Following [Jeff Geerling's](https://github.com/geerlingguy) <sup name="a6">[6](#f6)</sup> lead, I name my ansible role projects in GitHub like, "ansible-role-my-role," so as to keep them easily identifiable. Within the projects where I use the role, I drop the prefix, so it'll just be "my-role."
 
 So, add it to a playbook in the usual way:
 
@@ -62,11 +62,11 @@ So, add it to a playbook in the usual way:
       roles:
       - { role: my-role }
 
-Then iterate over it til it works satisfactorally. Then, check it in to GitHub. <sup id="a7">[7](#f7)</sup>
+Then iterate over it til it works satisfactorally. Then, check it in to GitHub. <sup name="a7">[7](#f7)</sup>
 
 OK. **Hold up a sec.** Once you do what we're about to do, **your local copy of your role will get overwritten**, so do please make sure your work has been checked in first.
 
-So, after your work has been checked in properly, <sup id="a8">[8](#f8)</sup> add it to requirements.yml:
+So, after your work has been checked in properly, <sup name="a8">[8](#f8)</sup> add it to requirements.yml:
 
     - src: https://github.com/dheles/ansible-role-my-role
     name: my-role
@@ -82,22 +82,22 @@ Otherwise, install your role manually:
 ## Notes
 <strong name="f1">1</strong> An Ansible seed, if you will. Geddit? An-<em>seed</em>-ble? Ok, you can go now: [↩](#a1)
 
-<strong id="f2">2</strong> Not an actual word, BTW. I just made that up. [↩](#a2)
+<strong name="f2">2</strong> Not an actual word, BTW. I just made that up. [↩](#a2)
 
-<strong id="f3">3</strong> "project" is used by my [login-user role](https://github.com/dheles/ansible-role-login-user), which is included in anseedble. "version" just seems like a good idea. [↩](#a3)
+<strong name="f3">3</strong> "project" is used by my [login-user role](https://github.com/dheles/ansible-role-login-user), which is included in anseedble. "version" just seems like a good idea. [↩](#a3)
 
-<strong id="f4">4</strong> As per Ansible's [best practices](https://docs.ansible.com/ansible/playbooks_best_practices.html#variables-and-vaults) [↩](#a4)
+<strong name="f4">4</strong> As per Ansible's [best practices](https://docs.ansible.com/ansible/playbooks_best_practices.html#variables-and-vaults) [↩](#a4)
 
-<strong id="f5">5</strong> Except any roles prefixed "local." As the workflow I'm now using (described here) does not take advantage of this exception, maybe it is worth dropping it. [↩](#a5)
+<strong name="f5">5</strong> Except any roles prefixed "local." As the workflow I'm now using (described here) does not take advantage of this exception, maybe it is worth dropping it. [↩](#a5)
 
-<strong id="f6">6</strong> I highly recommend his book, [Ansible for DevOps](https://leanpub.com/ansible-for-devops). [↩](#a6)
+<strong name="f6">6</strong> I highly recommend his book, [Ansible for DevOps](https://leanpub.com/ansible-for-devops). [↩](#a6)
 
-<strong id="f7">7</strong> And possibly [Ansible Galaxy](https://galaxy.ansible.com/), though I have yet to do so, myself. [↩](#a7)
+<strong name="f7">7</strong> And possibly [Ansible Galaxy](https://galaxy.ansible.com/), though I have yet to do so, myself. [↩](#a7)
 
-<strong id="f8">8</strong> Do I sound like someone who may once <sup id="a9">[9](#f9)</sup> <sup id="a10">[10](#f10)</sup> have had bite marks on his posterior that were a positive match for his own dental records? Yes, I suppose I do. [↩](#a8)
+<strong name="f8">8</strong> Do I sound like someone who may once <sup name="a9">[9](#f9)</sup> <sup name="a10">[10](#f10)</sup> have had bite marks on his posterior that were a positive match for his own dental records? Yes, I suppose I do. [↩](#a8)
 
-<strong id="f9">9</strong> Or more than once, perhaps. I can admit it. We're among friends here, right? [↩](#a9)
+<strong name="f9">9</strong> Or more than once, perhaps. I can admit it. We're among friends here, right? [↩](#a9)
 
-<strong id="f10">10</strong> Does that footnote have a footnote? In a *wiki*? No. Of course not.
+<strong name="f10">10</strong> Does that footnote have a footnote? In a *wiki*? No. Of course not.
 ... 
 It has two. [↩](#a10)
