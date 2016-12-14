@@ -1,4 +1,3 @@
-# An (Admittedly Idiosyncratic) Ansible Workflow
 Here's how I get things done with Ansible. As in all things, YMMV.
 
 ## Project Workflow
